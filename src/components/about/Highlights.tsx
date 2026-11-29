@@ -26,13 +26,21 @@ export function Highlights() {
           <p className="mt-[14px] max-w-[760px] text-[var(--text-secondary)]" style={{ fontSize: "clamp(16px, 2.5vw, 22px)", lineHeight: 1.4 }}>
             Sole Product Owner of a <strong>7-engineer</strong> Agile squad with <strong>no BA layer</strong> — owning the product from discovery to launch.
           </p>
-          <span
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3.5 py-[6px] text-[13px] font-semibold tracking-[.02em] text-[var(--text-secondary)]"
-            style={{ background: "rgba(255,255,255,.18)" }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
-            Jan 2025 – Dec 2025 · CTicket Platform
-          </span>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3.5 py-[6px] text-[13px] font-semibold tracking-[.02em] text-[var(--text-secondary)]"
+              style={{ background: "rgba(255,255,255,.18)" }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              FY2025 results · CTicket Platform
+            </span>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3.5 py-[6px] text-[13px] font-semibold tracking-[.02em] text-[var(--text-secondary)]"
+              style={{ background: "rgba(255,255,255,.18)" }}
+            >
+              Role tenure: Mar 2025 – Present
+            </span>
+          </div>
         </Reveal>
 
         {/* Top 3 metric cards */}
@@ -96,7 +104,8 @@ export function Highlights() {
             <StatItem label="GMV vs target" number={159} suffix="%" note={<>of the annual GMV target, <strong>+59%</strong> over</>} showBar />
             <StatItem label="Features shipped" number={30} suffix="+" note="zero critical post-release incidents" />
             <StatItem label="Events" number={96} note="live on the platform" />
-            <StatItem label="Partners" number={52} note="onboarded and supported" />
+            <StatItem label="Event-organiser partners" number={52} note="onboarded and supported" />
+            <StatItem label="Event tracking coverage" number={95} suffix="%" note="of shipped features instrumented (GA4/GTM, built from scratch)" />
           </div>
         </Reveal>
 
@@ -114,7 +123,6 @@ export function Highlights() {
           <div className="glass spring-lift flex flex-wrap gap-8" style={{ borderRadius: "var(--radius-card)", padding: "clamp(22px, 4vw, 36px)", gap: "clamp(16px, 2vw, 24px) 28px" }}>
             <StatItem label="Peak queue" number={126} suffix="K" note={<>concurrent in queue · <a href="https://cticket.vn/event/bigbang2026worldtourinhanoi-tickets" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 underline decoration-[var(--text-tertiary)] underline-offset-2 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]">BigBang World Tour<svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a></>} />
             <StatItem label="Peak traffic" number={2.16} suffix=" M/min" note="requests · BigBang World Tour Vietnam leg" />
-            <StatItem label="Check-in" number={97.5} suffix="%" note="of 81,534 tickets across two nights" />
           </div>
         </Reveal>
 

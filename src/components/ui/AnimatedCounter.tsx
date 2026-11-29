@@ -53,7 +53,7 @@ export function AnimatedCounter({
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {shouldReduceMotion ? value : 0}
+      {value}
       {suffix}
     </span>
   );

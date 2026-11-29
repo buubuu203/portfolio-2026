@@ -43,6 +43,31 @@ export type Honor = {
   url?: string;
 };
 
+export type Certification = {
+  title: string;
+  org: string;
+  date: string;
+  credentialId: string;
+  detail?: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    title: "Professional Scrum Product Owner II (PSPO II)",
+    org: "Scrum.org",
+    date: "Nov 2026",
+    credentialId: "1367357",
+    detail:
+      "Advanced-level Product Owner certification covering product value, Product Backlog management, and stakeholder and customer engagement.",
+  },
+  {
+    title: "Google Analytics Certification",
+    org: "Google",
+    date: "Sep 2026",
+    credentialId: "194608417",
+  },
+];
+
 export const honors: Honor[] = [
   {
     title: "Winner at Advanced Information Systems Contest - AISC2023",
@@ -126,8 +151,8 @@ export const experience: Experience[] = [
       { name: "Xendit", logo: { src: "/images/xendit-logo.svg", width: 121, height: 37, alt: "Xendit" } },
     ],
     highlights: [
-      "Led a **7-engineer** Agile squad to **238 bn VND GMV** (**159%** of annual target), **8 bn+ VND revenue**, **~99k accounts**, **30+ features** across **96 events** and **52 partners** with **zero critical post-release incidents**.",
-      "Authored specs, Figma mockups, workflows, and business rules end-to-end across a multi-surface product suite — [consumer ticketing web](https://cticket.vn/), a partner-facing SDK embedded in Cake's banking super-app whose **merchant integration contract** I owned, a [mobile check-in app](https://play.google.com/store/apps/details?id=vn.cake.ticket&hl=vi&pli=1) (App Store + Play Store), and a role-based admin portal — with the check-in app clearing **97.5%** of **81,534** tickets across two nights.",
+      "Led a **7-engineer** Agile squad to **238 bn VND GMV** (**159%** of annual target), **8 bn+ VND revenue**, **~99k accounts**, **30+ features** across **96 events** and **52 event-organiser partners** with **zero critical post-release incidents**.",
+      "Authored specs, Figma mockups, workflows, and business rules end-to-end across a multi-surface product suite — [consumer ticketing web](https://cticket.vn/), a partner-facing SDK embedded in Cake's banking super-app whose **merchant integration contract** I owned, a [mobile check-in app](https://play.google.com/store/apps/details?id=vn.cake.ticket&hl=vi&pli=1) (App Store + Play Store), and a role-based admin portal.",
       "Built **GA4/GTM event tracking** and BI-partnered **KPI dashboards** from scratch, covering revenue, funnel conversion, and partner performance.",
       "Re-prioritized the roadmap in real time — **BigBang World Tour** Vietnam leg (peak **2.16M requests/min**, **126K** concurrent in queue), **The Spark K-Star** (sold out in 1 week), **T1 Vietnam Fanmeeting**, and the **VPBank International Marathon**.",
       "Owned the **CTicket x OPES ticket-cancellation insurance partnership** end-to-end — PRD, eligibility rules, and the OPES API integration contract — aligning Compliance, Marketing, and Engineering to ship it.",

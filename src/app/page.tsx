@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { identity } from "@/content/profile";
 import { Highlights } from "@/components/about/Highlights";
 import { ProfilePhoto } from "@/components/about/ProfilePhoto";
+import { Certifications } from "@/components/about/Certifications";
 import { Narrative } from "@/components/about/Narrative";
 import { Education } from "@/components/about/Education";
 import { Skills } from "@/components/about/Skills";
@@ -88,6 +89,7 @@ export default async function AboutPage() {
       </Section>
 
       <Highlights />
+      <Certifications />
       <Narrative />
       <Education />
       <Skills />

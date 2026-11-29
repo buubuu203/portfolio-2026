@@ -73,6 +73,9 @@ export function Narrative() {
               <p className="max-w-2xl" style={{ margin: 0, fontSize: "clamp(16px, 2.5vw, 22px)", lineHeight: 1.4, letterSpacing: "-0.005em" }}>
                 Promoted to <strong>Associate Technical Product Manager</strong> (Mar 2025), I took over the <strong>CTicket Platform</strong> as sole PO.
               </p>
+              <p className="mt-2 max-w-2xl text-[var(--text-secondary)]" style={{ margin: "8px 0 0", fontSize: "clamp(14px, 1.8vw, 16px)", lineHeight: 1.4 }}>
+                Rated S, the top performance band — 1 of 3 across a ~30-person product org, 2025
+              </p>
             </div>
           </div>
         </div>

@@ -57,7 +57,7 @@ export function CvSection() {
             <ul className="flex flex-col gap-3 text-[18px] leading-[1.4]" style={{ margin: 0, padding: 0, listStyle: "none" }}>
               <li><strong>238 bn VND</strong> GMV — 159% of annual target</li>
               <li><strong>8 bn+ VND</strong> revenue · <strong>~99k</strong> accounts</li>
-              <li><strong>30+ features</strong>, 96 events, 52 partners</li>
+              <li><strong>30+ features</strong>, 96 events, 52 event-organiser partners</li>
               <li><strong>100+ user stories</strong> across 8 sprint releases</li>
             </ul>
 
