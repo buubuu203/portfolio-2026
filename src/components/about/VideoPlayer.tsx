@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useCallback, useEffect } from "react";
+import { useMediaSkeleton } from "@/lib/useMediaSkeleton";
 
 function fmt(s: number) {
   const m = Math.floor(s / 60);
@@ -34,17 +35,21 @@ export function VideoPlayer({
   const [volume, setVolume] = useState(0.8);
   const [muted, setMuted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [dataLoaded, setDataLoaded] = useState(false);
   const isRemote = src.startsWith("http");
+  const showSkeleton = useMediaSkeleton(dataLoaded);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
+    if (v.readyState >= 2) setDataLoaded(true);
     const onTime = () => setCurrentTime(v.currentTime);
     const onMeta = () => { if (v.duration && isFinite(v.duration)) setRealDuration(v.duration); };
     const onPlay = () => { setPlaying(true); setLoading(false); };
     const onPause = () => setPlaying(false);
     const onWaiting = () => setLoading(true);
     const onCanPlay = () => setLoading(false);
+    const onLoadedData = () => setDataLoaded(true);
     const onEnded = () => {
       v.currentTime = 0;
       v.play().catch(() => {});
@@ -56,6 +61,7 @@ export function VideoPlayer({
     v.addEventListener("ended", onEnded);
     v.addEventListener("waiting", onWaiting);
     v.addEventListener("canplay", onCanPlay);
+    v.addEventListener("loadeddata", onLoadedData);
     return () => {
       v.removeEventListener("timeupdate", onTime);
       v.removeEventListener("loadedmetadata", onMeta);
@@ -64,6 +70,7 @@ export function VideoPlayer({
       v.removeEventListener("ended", onEnded);
       v.removeEventListener("waiting", onWaiting);
       v.removeEventListener("canplay", onCanPlay);
+      v.removeEventListener("loadeddata", onLoadedData);
     };
   }, []);
 
@@ -136,6 +143,7 @@ export function VideoPlayer({
         tabIndex={0}
         aria-label={`${playing ? "Pause" : "Play"} ${caption ?? "video"}`}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}
+        aria-busy={src && !dataLoaded ? "true" : undefined}
       >
         {src ? (
           <video
@@ -149,6 +157,10 @@ export function VideoPlayer({
           />
         ) : (
           Visualizer
+        )}
+
+        {src && showSkeleton && (
+          <div className="media-skeleton skeleton-dark" aria-hidden="true" />
         )}
 
         {tag && (

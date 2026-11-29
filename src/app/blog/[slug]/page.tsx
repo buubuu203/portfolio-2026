@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import { Section } from "@/components/ui/Section";
+import { CoverImage } from "@/components/blog/CoverImage";
 import { getPostBySlug } from "@/lib/posts";
 import { estimateReadingTime } from "@/lib/posts";
 import { identity, siteUrl } from "@/content/profile";
@@ -95,12 +96,7 @@ export default async function BlogPostPage({
         })}{" "}
         · {estimateReadingTime(post.content)}
       </p>
-      {post.coverImage && (
-        <div className="mt-6 aspect-video w-full max-w-2xl overflow-hidden sm:mt-8" style={{ borderRadius: "var(--radius-card)" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.coverImage} alt="" className="h-full w-full object-cover" />
-        </div>
-      )}
+      {post.coverImage && <CoverImage src={post.coverImage} />}
       <div className="prose mt-8 max-w-2xl sm:mt-10 [&_table]:w-full [&_td]:border [&_td]:border-[var(--text-tertiary)]/15 [&_td]:p-2 [&_th]:border [&_th]:border-[var(--text-tertiary)]/15 [&_th]:bg-white/10 [&_th]:p-2">
         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]}>
           {post.content}
