@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+
+const SCROLL_RETRACT_THRESHOLD = 80;
 
 const navItems = [
   { href: "/", label: "About", icon: "M12 8a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM5 20c.8-3.6 3.8-5.5 7-5.5s6.2 1.9 7 5.5" },
@@ -23,6 +25,45 @@ export function DockNav() {
   const shouldReduceMotion = useReducedMotion();
   const dockRef = useRef<HTMLDivElement>(null);
   const [scales, setScales] = useState<number[]>(navItems.map(() => 1));
+
+  const [retracted, setRetracted] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const lastScrollY = useRef(0);
+  const ticking = useRef(false);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const update = () => {
+      const y = window.scrollY;
+      if (y <= SCROLL_RETRACT_THRESHOLD) {
+        setRetracted(false);
+      } else if (y < lastScrollY.current) {
+        // scrolling up
+        setRetracted(false);
+      } else if (y > lastScrollY.current) {
+        // scrolling down
+        setRetracted(true);
+      }
+      lastScrollY.current = y;
+      ticking.current = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking.current) {
+        ticking.current = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Reset on route change so navigating never leaves the dock stuck hidden.
+  useEffect(() => {
+    setRetracted(false);
+  }, [pathname]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -57,12 +98,36 @@ export function DockNav() {
 
   if (pathname.startsWith("/admin")) return null;
 
+  const visible = !retracted || interacting;
+
   return (
-    <nav
-      className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
-      aria-label="Primary"
-      style={{ maxWidth: "calc(100vw - 24px)" }}
-    >
+    <>
+      <div className={`dock-handle-wrap${visible ? "" : " is-visible"}`}>
+        <button
+          type="button"
+          className="dock-handle-btn"
+          aria-label="Show navigation"
+          tabIndex={visible ? -1 : 0}
+          onClick={() => setRetracted(false)}
+          onMouseEnter={() => setInteracting(true)}
+        >
+          <span className="dock-handle-bar" aria-hidden />
+        </button>
+      </div>
+      <nav
+        className="dock-nav"
+        aria-label="Primary"
+        data-visible={visible ? "true" : "false"}
+        style={{ maxWidth: "calc(100vw - 24px)" }}
+        onMouseEnter={() => setInteracting(true)}
+        onMouseLeave={() => setInteracting(false)}
+        onFocus={() => setInteracting(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+            setInteracting(false);
+          }
+        }}
+      >
       <div
         ref={dockRef}
         onMouseMove={handleMouseMove}
@@ -104,6 +169,7 @@ export function DockNav() {
           );
         })}
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }
